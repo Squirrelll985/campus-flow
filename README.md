@@ -24,6 +24,28 @@
 
 ![系统登录页](docs/screenshots/login.jpg)
 
+### 更多运行界面
+
+**社团活动详情**
+
+![社团活动详情](docs/screenshots/activity-detail.jpg)
+
+**发布活动表单**
+
+![发布活动表单](docs/screenshots/activity-create.jpg)
+
+**活动报名与签到统计**
+
+![活动报名与签到统计](docs/screenshots/report.jpg)
+
+**新增社团表单**
+
+![新增社团表单](docs/screenshots/club-create.jpg)
+
+**发布通知表单**
+
+![发布通知表单](docs/screenshots/admin-notice.jpg)
+
 ## 启动
 
 ~~~powershell
