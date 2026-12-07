@@ -29,7 +29,7 @@
     <div class="activity-list compact">
       {% for a in upcoming %}
       <a href="{{ url_for('activity_detail', activity_id=a.id) }}" class="activity-row activity-row-with-thumb">
-        <div class="activity-row-thumb" {% if a.cover_image %}style="background-image:url('{{url_for('static',filename=a.cover_image)}}')"{% endif %}></div>
+        <div class="activity-row-thumb" {% if a.cover_image %}style="background-image:url('{{url_for('static',filename=a.cover_image | activity_photo)}}')"{% endif %}></div>
         <div class="date-block"><b>{{ a.start_time[8:10] }}</b><span>{{ a.start_time[5:7] }}月</span></div>
         <div class="activity-main"><h3>{{ a.title }}</h3><p>{{ a.club_name }} · {{ a.location }}</p></div>
         <div class="progress-wrap"><span>{{ a.reg_count }}/{{ a.capacity }}</span><div class="progress"><i style="width: {{ [a.reg_count/a.capacity*100,100]|min }}%"></i></div></div>

@@ -28,7 +28,7 @@
   <aside class="editor-side stack">
     <section class="panel cover-upload-panel">
       <div class="section-title compact"><span class="section-index">03</span><div><h2>活动封面</h2><p>列表页与详情页同步展示</p></div></div>
-      <div class="cover-preview {% if activity and activity.cover_image %}has-image{% endif %}" id="coverPreview" {% if activity and activity.cover_image %}style="background-image:url('{{ url_for('static', filename=activity.cover_image) }}')"{% endif %}>
+      <div class="cover-preview {% if activity and activity.cover_image %}has-image{% endif %}" id="coverPreview" {% if activity and activity.cover_image %}style="background-image:url('{{ url_for('static', filename=activity.cover_image | activity_photo) }}')"{% endif %}>
         <div class="cover-preview-empty"><span>▧</span><b>预览封面</b><small>推荐 1200 × 675</small></div>
       </div>
       <label class="upload-zone" for="coverInput">

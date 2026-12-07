@@ -174,3 +174,39 @@ body{background:
   .club-meta{grid-template-columns:1fr}
   .club-actions{gap:12px}
 }
+
+/* Campus events and calendar */
+.app-shell { background: #f3f3f9; }
+.app-shell .sidebar { background: #221d39; }
+.app-shell .brand-mark { background: #d8c7ff; color: #3d285e; box-shadow: none; }
+.app-shell .nav-item.active { background: #463566; color: #f6edff; border-color: #7b59b1; }
+.app-shell .content-glow { display: none; }
+.app-shell .content { background: #f3f3f9; }
+.discover-intro { padding: 22px clamp(16px, 3vw, 34px); color: #261849; background: #ece5fa; border: 1px solid #dfd0f1; border-radius: 8px; }
+.discover-intro h1 { margin: 0 0 5px; font-size: clamp(26px, 3vw, 38px); letter-spacing: -.04em; }
+.discover-intro p { color: #4c4260; }
+.activity-filter { border-radius: 7px; box-shadow: none; }
+.activity-views { display: flex; gap: 2px; padding: 3px; border: 1px solid #dad5e2; background: #fff; border-radius: 6px; }
+.activity-views a { padding: 4px 11px; color: #45385e; border-radius: 4px; font-size: 12px; }
+.activity-views [aria-current] { background: #442c69; color: white; font-weight: 700; }
+.activity-grid .activity-card-upgraded { border-radius: 7px; box-shadow: none; border-color: #dfd6e6; }
+.activity-grid .activity-card-upgraded:hover { transform: translateY(-2px); border-color: #9276b3; }
+.activity-grid .activity-card-body.upgraded h3 { color: #251946; font-size: 17px; }
+.activity-grid .activity-photo { height: clamp(148px, 15vw, 207px); }
+.activity-grid .activity-progress i { background: #7656a6; }
+.activity-grid .text-link { color: #54317f; }
+.activity-grid.agenda-grid { grid-template-columns: minmax(0, 1fr); gap: 9px; }
+.agenda-grid .activity-card { display: grid; grid-template-columns: minmax(155px, 1.05fr) minmax(0, 3.6fr); }
+.agenda-grid .activity-photo { height: 100%; min-height: 155px; }
+.agenda-grid .activity-card-body.upgraded { display: grid; grid-template-columns: minmax(0, 1fr) minmax(95px, .38fr); gap: 7px 12px; align-items: center; }
+.agenda-grid .activity-card-body :is(.card-status-row,h3,p) { grid-column: 1 / -1; margin: 0; height: auto; }
+.agenda-grid .card-meta-grid { border: 0; padding: 0; }
+.agenda-grid .capacity-block { padding: 0; }
+.agenda-grid .activity-card-actions { grid-column: 1 / -1; margin-top: 0; }
+.auth-layout .auth-visual { background-color: #2b2145; }
+.auth-layout .auth-copy h1 { font-size: clamp(28px, 5vw, 55px); letter-spacing: -.035em; }
+@media(max-width: 600px) {
+  .agenda-grid .activity-card { grid-template-columns: minmax(0, 1fr); }
+  .agenda-grid .activity-photo { height: 138px; min-height: unset; }
+  .activity-filter input, .activity-filter select { max-width: 100%; }
+}

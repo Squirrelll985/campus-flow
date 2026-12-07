@@ -2,7 +2,7 @@
 {% block title %}{{ activity.title }} · CampusFlow{% endblock %}{% block page_title %}活动详情{% endblock %}
 {% block content %}
 <div class="detail-hero">
-  <div class="detail-cover detail-photo" {% if activity.cover_image %}style="background-image:linear-gradient(180deg,rgba(6,29,24,.03),rgba(6,29,24,.44)),url('{{ url_for('static',filename=activity.cover_image) }}')"{% endif %}><span class="badge glass">{{ activity.category }}</span><div class="detail-photo-caption"><span>{{ activity.start_time[5:10] }}</span><b>{{ activity.location }}</b></div></div>
+  <div class="detail-cover detail-photo" {% if activity.cover_image %}style="background-image:linear-gradient(180deg,rgba(6,29,24,.03),rgba(6,29,24,.44)),url('{{ url_for('static',filename=activity.cover_image | activity_photo) }}')"{% endif %}><span class="badge glass">{{ activity.category }}</span><div class="detail-photo-caption"><span>{{ activity.start_time[5:10] }}</span><b>{{ activity.location }}</b></div></div>
   <div class="detail-info">
     <div class="row-gap"><span class="badge {{ 'success' if activity.status=='报名中' else 'neutral' }}">{{ activity.status }}</span><span class="muted">编号 A{{ '%04d'|format(activity.id) }}</span></div>
     <h1>{{ activity.title }}</h1><p>{{ activity.club_name }} · 发布人 {{ activity.creator }}</p>

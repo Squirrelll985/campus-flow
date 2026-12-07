@@ -1,33 +1,37 @@
 {% extends 'base.html' %}
 {% block title %}活动中心 · CampusFlow{% endblock %}{% block page_title %}活动中心{% endblock %}
 {% block content %}
-<div class="page-head activity-page-head">
+{% set agenda = request.args.get('layout') == 'agenda' %}
+<div class="page-head activity-page-head discover-intro">
   <div>
-    <span class="eyebrow">ACTIVITY CENTER</span>
-    <h1>活动检索与报名</h1>
-    <p>浏览校园活动、查看实时名额，并通过关键词、类型和状态快速筛选。</p>
+    <h1>校园活动</h1>
+    <p>按类型或时间查看活动，打开详情报名。</p>
   </div>
   {% if session.get('role')=='admin' %}
   <a class="btn btn-primary btn-with-icon" href="{{ url_for('activity_new') }}"><span>＋</span> 新建活动</a>
   {% endif %}
 </div>
 
-<form class="filter-bar activity-filter" method="get">
-  <div class="search-input"><span>⌕</span><input name="q" value="{{ q }}" placeholder="搜索活动名称 / 地点 / 社团"></div>
-  <select name="category"><option value="">全部类型</option>{% for c in categories %}<option value="{{ c.category }}" {% if selected_category==c.category %}selected{% endif %}>{{ c.category }}</option>{% endfor %}</select>
-  <select name="status"><option value="">全部状态</option>{% for s in ['报名中','已满员','已结束','已取消','草稿'] %}<option value="{{s}}" {% if selected_status==s %}selected{% endif %}>{{s}}</option>{% endfor %}</select>
+<form class="filter-bar activity-filter" method="get" aria-label="筛选活动">
+  {% if agenda %}<input type="hidden" name="layout" value="agenda">{% endif %}
+  <div class="search-input"><span>⌕</span><input aria-label="搜索活动" name="q" value="{{ q }}" placeholder="搜索活动名称 / 地点 / 社团"></div>
+  <select aria-label="活动类型" name="category"><option value="">全部类型</option>{% for c in categories %}<option value="{{ c.category }}" {% if selected_category==c.category %}selected{% endif %}>{{ c.category }}</option>{% endfor %}</select>
+  <select aria-label="报名状态" name="status"><option value="">全部状态</option>{% for s in ['报名中','已满员','已结束','已取消','草稿'] %}<option value="{{s}}" {% if selected_status==s %}selected{% endif %}>{{s}}</option>{% endfor %}</select>
   <button class="btn btn-dark" type="submit">查询</button><a class="btn btn-ghost" href="{{ url_for('activities') }}">重置</a>
 </form>
 
 <div class="result-toolbar">
   <div><strong>{{ activities|length }}</strong><span> 个活动结果</span></div>
-  <div class="result-hints"><span class="status-dot live"></span> 报名状态与名额实时更新</div>
+  <nav class="activity-views" aria-label="活动显示方式">
+    <a href="{{ url_for('activities', q=q, category=selected_category, status=selected_status) }}"{% if not agenda %} aria-current="true"{% endif %}>卡片</a>
+    <a href="{{ url_for('activities', q=q, category=selected_category, status=selected_status, layout='agenda') }}"{% if agenda %} aria-current="true"{% endif %}>日程</a>
+  </nav>
 </div>
 
-<div class="card-grid three activity-grid">
+<div class="card-grid three activity-grid {{ 'agenda-grid' if agenda else '' }}">
 {% for a in activities %}
 <article class="activity-card activity-card-upgraded">
-  <a href="{{ url_for('activity_detail', activity_id=a.id) }}" class="activity-cover activity-photo" {% if a.cover_image %}style="background-image:linear-gradient(180deg,rgba(7,30,25,.03),rgba(6,29,24,.52)),url('{{ url_for('static', filename=a.cover_image) }}')"{% endif %}>
+  <a href="{{ url_for('activity_detail', activity_id=a.id) }}" class="activity-cover activity-photo" {% if a.cover_image %}style="background-image:linear-gradient(180deg,rgba(7,30,25,.03),rgba(6,29,24,.52)),url('{{ url_for('static', filename=a.cover_image | activity_photo) }}')"{% endif %}>
     <div class="cover-topline">
       <span class="badge glass">{{ a.category }}</span>
       {% if session.get('role')=='admin' %}<span class="cover-admin-hint">A{{ '%04d'|format(a.id) }}</span>{% endif %}
@@ -44,7 +48,7 @@
     <p>{{ (a.description or '暂无活动说明')[:72] }}{% if (a.description or '')|length>72 %}…{% endif %}</p>
     <div class="card-meta-grid">
       <div><span>活动时间</span><b>{{ a.start_time[5:10] }} · {{ a.start_time[11:16] }}</b></div>
-      <div><span>活动积分</span><b>★ {{ a.credit }} 分</b></div>
+      <div><span>活动积分</span><b>{{ a.credit }} 分</b></div>
     </div>
     {% set ratio = ([a.reg_count / a.capacity * 100, 100]|min) if a.capacity else 0 %}
     <div class="capacity-block">

@@ -12,21 +12,15 @@
     <div class="auth-visual">
       <div class="auth-logo"><span>青</span> CampusFlow</div>
       <div class="auth-copy">
-        <div class="eyebrow light">CAMPUS ACTIVITY MANAGEMENT</div>
-        <h1>把校园活动管理，<br>做成一件清晰的事。</h1>
-        <p>从社团、活动、报名到签到与统计分析，用一个系统完成完整的信息流转。</p>
-      </div>
-      <div class="feature-strip">
-        <div><strong>6</strong><span>关联数据表</span></div>
-        <div><strong>CRUD</strong><span>完整业务流程</span></div>
-        <div><strong>BI</strong><span>统计与可视化</span></div>
+        <h1>参加校园活动</h1>
+        <p>查看社团活动、报名进度和签到记录。</p>
       </div>
     </div>
     <div class="auth-card-wrap">
       <div class="auth-card">
         <div class="auth-card-head">
           <div class="brand-mark big">青</div>
-          <div><span class="eyebrow">WELCOME BACK</span><h2>欢迎登录</h2><p>校园社团活动与报名管理系统</p></div>
+          <div><h2>登录青禾</h2><p>校园社团活动与报名管理系统</p></div>
         </div>
         {% with messages = get_flashed_messages(with_categories=true) %}
           {% if messages %}{% for category,message in messages %}<div class="flash flash-{{ category }} static">{{ message }}</div>{% endfor %}{% endif %}

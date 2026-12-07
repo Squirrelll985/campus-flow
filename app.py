@@ -66,6 +66,14 @@ def now_text() -> str:
     return datetime.now().strftime("%Y-%m-%d %H:%M:%S")
 
 
+@app.template_filter("activity_photo")
+def activity_photo(filename):
+    """Keep older demo records linked to the new thumbnails."""
+    if filename in set(DEFAULT_ACTIVITY_COVERS.values()) | set(CATEGORY_COVERS.values()):
+        return filename.removesuffix(".svg") + ".webp"
+    return filename
+
+
 def get_db() -> sqlite3.Connection:
     if "db" not in g:
         g.db = sqlite3.connect(app.config["DATABASE"])
